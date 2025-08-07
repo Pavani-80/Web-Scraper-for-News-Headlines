@@ -1,0 +1,28 @@
+import requests
+from bs4 import BeautifulSoup
+
+# URL of the news website
+url = "https://www.bbc.com/news"
+
+# Set a user-agent to avoid blocking
+headers = {
+    "User-Agent": "Mozilla/5.0"
+}
+
+# Send GET request
+response = requests.get(url, headers=headers)
+
+# Parse the HTML content
+soup = BeautifulSoup(response.text, "html.parser")
+
+# Find all headline tags (h3 and h2 tags)
+headlines = soup.find_all(['h3', 'h2'])
+
+# Extract and save headlines to a text file
+with open("headlines.txt", "w", encoding='utf-8') as file:
+    for idx, headline in enumerate(headlines, 1):
+        text = headline.get_text(strip=True)
+        if text:
+            file.write(f"{idx}. {text}\n")
+
+print("Headlines saved to headlines.txt")
