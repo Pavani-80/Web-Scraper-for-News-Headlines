@@ -1,0 +1,26 @@
+# Web-Scraper-for-News-Headlines
+This project is a Python-based web scraper that automatically collects the latest news headlines from a public news website using requests and BeautifulSoup. The extracted headlines are saved to a .txt file for easy viewing and reference.
+
+# News Headline Web Scraper
+
+## Objective:
+Scrape top headlines from a public news website using Python.
+
+## Tools Used:
+- Python
+- Requests
+- BeautifulSoup
+
+## How It Works:
+1. Sends an HTTP GET request to `https://www.bbc.com/news`
+2. Parses the page using BeautifulSoup.
+3. Extracts all headlines from `<h2>` and `<h3>` tags.
+4. Saves the headlines to a `headlines.txt` file.
+
+## Output:
+A `.txt` file with all the scraped news headlines, each on a new line.
+
+## How to Run:
+```bash
+pip install requests beautifulsoup4
+python news_scraper.py
